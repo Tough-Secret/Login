@@ -1,0 +1,112 @@
+/* reset básico - remove espaçamento padrão */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: Arial, sans-serif;
+}
+
+/* tela inicial com animação */
+.intro {
+    position: fixed; /* Fixa sobre a tela */
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: #000; /* Fundo preto */
+    display: flex; /* Centraliza o conteúdo */
+    justify-content: center; /* Centraliza horizontalmente */
+    align-items: center; /* Centraliza verticalmente */
+    z-index: 1000; /* Fica acima de tudo */
+    animation: fadeOut 1s ease-in-out 3s forwards; /* Animação de fade out após 3 segundos */
+}
+
+.intro h1 {
+    color: #fff; /* Texto branco */
+    font-size: 3rem; /* Tamanho grande */
+    animation: zoom 2s ease; /* Animação de zoom na palavra login*/
+}
+
+/* Animação de zoom */
+@keyframes zoom {
+  0% { transform: scale(0.5); opacity: 0; }
+  100% { transform: scale(1); opacity: 1; }
+}
+
+/* Animação de fade out */
+@keyframes fadeOut {
+  to { opacity: 0; visibility: hidden; }
+}
+
+/* fundo principal */
+.container {
+position: relative;
+width: 100%;
+height: 100vh;
+/* imagem de fundo */
+background: url('https://images.unsplash.com/photo-1496307042754-b4aa456c4a2d') no-repeat center/cover;
+display: flex;
+justify-content: center;
+align-items: center;
+}
+
+/* camada preta transparente sobre o fundo */
+.container .overlay {
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: rgba(0, 0, 0, 0.5); /* preto com 50% de opacidade = escurece o fundo*/
+}
+
+/* caixa de login */
+.login-box {
+    position: relative;
+    z-index: 1; /* fica acima do overlay */
+    background: rgba(255, 255, 255, 0.1); /* fundo transparente */
+    backdrop-filter: blur(8px); /* efeito de desfoque */
+    padding: 2rem; /* espaçamento interno */
+    border-radius: 12px; /* cantos arredondados */
+    width: 300px; /* largura fixa */
+    color: #fff; /* texto branco */
+    box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37); /* sombra */
+}
+
+.login-box h2 {
+    text-align: center; /* centraliza o título */
+    margin-bottom: 1.5rem; /* espaçamento abaixo do título */
+}
+
+/* Rótulos dos campos */
+.login-box label {
+    display: block; /* cada rótulo em uma linha */
+    margin-bottom: 0.5rem; /* espaçamento abaixo do rótulo */
+    font-size: 0.9rem; /* tamanho da fonte */
+}
+
+/* campos de entrada */
+.login-box input {
+    width: 100%; /* ocupa toda a largura da caixa */
+    padding: 0.75rem; /* espaçamento interno */
+    margin-bottom: 1rem; /* espaçamento abaixo do campo */
+    border: none; /* remove borda padrão */
+    border-radius: 8px; /* cantos arredondados */
+    background: rgba(255, 255, 255, 0.9); /* fundo transparente */
+    font-size: 1rem; /* tamanho da fonte */
+    color: #000; /* texto preto */
+}
+
+/* botão de login */
+.login-box button {
+    width: 100%; /* ocupa toda a largura da caixa */
+    padding: 0.77rem; /* espaçamento interno */
+    border: none; /* remove borda padrão */
+    border-radius: 8px; /* cantos arredondados */
+    background: #010655; /* cor de fundo azul */
+    color: #fff; /* texto branco */
+    font-size: 1rem; /* tamanho da fonte */
+    cursor: pointer; /* cursor de mãozinha */
+    transition: background 0.3s ease; /* transição suave */
+}
+
+/* efeito hover no botão */
+.login-box button:hover {
+    background: #010655; /* cor de fundo azul escuro */
+}
